@@ -6,7 +6,7 @@
 /*   By: cmauley <cmauley@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:28:17 by cmauley           #+#    #+#             */
-/*   Updated: 2026/11/22 22:08:06 by cmauley          ###   ########.fr       */
+/*   Updated: 2026/11/24 17:38:03 by cmauley          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,4 +25,28 @@ void Contact::setContact()
 	std::getline(std::cin, phone_number);
 	std::cout << "Darkest secret: ";
 	std::getline(std::cin, darkest_secret);
+}
+
+Contact::Contact()
+	: first_name(""),
+	last_name(""),
+	nickname(""),
+	phone_number(""),
+	darkest_secret("")
+{
+}
+
+std::string Contact::getFirstName() const
+{
+	return (first_name);
+}
+
+std::string Contact::getLastName() const
+{
+	return (last_name);
+}
+
+std::string Contact::getNickname() const
+{
+	return (nickname);
 }
