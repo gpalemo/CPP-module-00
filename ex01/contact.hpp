@@ -6,7 +6,7 @@
 /*   By: cmauley <cmauley@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:28:08 by cmauley           #+#    #+#             */
-/*   Updated: 2026/11/24 17:33:29 by cmauley          ###   ########.fr       */
+/*   Updated: 2026/11/25 15:57:33 by cmauley          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ private:
 	std::string nickname;
 	std::string phone_number;
 	std::string darkest_secret;
+	void readField(std::string &field, const std::string &prompt);
 public:
 	Contact();
 	std::string getFirstName() const;
