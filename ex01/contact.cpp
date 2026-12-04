@@ -6,32 +6,41 @@
 /*   By: cmauley <cmauley@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:28:17 by cmauley           #+#    #+#             */
-/*   Updated: 2026/11/25 16:05:10 by cmauley          ###   ########.fr       */
+/*   Updated: 2026/11/25 21:25:14 by cmauley          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "contact.hpp"
 #include <iostream>
 
-void Contact::readField(std::string &field, const std::string &prompt)
+bool Contact::readField(std::string &field, const std::string &prompt)
 {
 	std::cout << prompt;
-	std::getline(std::cin, field);
-	while (field.empty())
+	if (!std::getline(std::cin, field))
+		return (false);
+	while (field.empty()) 
 	{
 		std::cout << "Error: field cannot be empty" << std::endl;
 		std::cout << prompt;
-		std::getline(std::cin, field);
+		if (!std::getline(std::cin, field))
+			return (false);
 	}
+	return (true);
 }
 
-void Contact::setContact()
+bool Contact::setContact()
 {
-	readField(first_name, "First name: ");
-	readField(last_name, "Last name: ");
-	readField(nickname, "Nickname: ");
-	readField(phone_number, "Phone number: ");
-	readField(darkest_secret, "Darkest secret: ");
+	if (!readField(first_name, "First name: "))
+		return (false);
+	if (!readField(last_name, "Last name: "))
+		return (false);
+	if (!readField(nickname, "Nickname: "))
+		return (false);
+	if (!readField(phone_number, "Phone number: "))
+		return (false);
+	if (!readField(darkest_secret, "Darkest secret: "))
+		return (false);
+	return (true);
 }
 
 void Contact::displayContact() const
