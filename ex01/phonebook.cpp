@@ -6,7 +6,7 @@
 /*   By: cmauley <cmauley@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:28:28 by cmauley           #+#    #+#             */
-/*   Updated: 2026/12/04 03:14:33 by cmauley          ###   ########.fr       */
+/*   Updated: 2026/12/04 20:28:41 by cmauley          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,14 +33,39 @@ bool PhoneBook::addContact()
 	return true;
 }
 
+bool PhoneBook::searchContact()
+{
+	if (count == 0)
+		return (std::cout << "The phonebook is empty.\n", true);
+	displayContacts();
+	std::string input;
+	std::cout << "Enter a contact index: ";
+	if (!std::getline(std::cin, input))
+		return false;
+	if (input.length() != 1)
+		return (std::cout << "Invalid index.\n", true);
+	char digit = input[0];
+	if (digit < '0' || digit > '9')
+		return (std::cout << "Invalid index.\n", true);
+	return true;
+}
+
+std::string checkLength(std::string name)
+{
+	if (name.length() > 10)
+		name = name.substr(0, 9) + ".";
+	return (name);
+}
+
 void PhoneBook::displayContacts() const
 {
 	int i = 0;
 	while (i < count)
 	{
 		std::cout << std::setw(10) << i << '|';
-		std::cout << std::setw(10) << contacts[i].getFirstName() << '\n';
+		std::cout << std::setw(10) << checkLength(contacts[i].getFirstName()) << '|';
+		std::cout << std::setw(10) << checkLength(contacts[i].getLastName()) << '|';
+		std::cout << std::setw(10) << checkLength(contacts[i].getNickname()) << '\n';
 		i++;
-		
 	}
 }
