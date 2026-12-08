@@ -15,10 +15,10 @@ CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 RM = rm -f
 
-SOURCES = main.cpp contact.cpp phonebook.cpp
+SOURCES = main.cpp Contact.cpp PhoneBook.cpp
 OBJECTS = $(SOURCES:.cpp=.o)
 
-HEADERS = contact.hpp phonebook.hpp
+HEADERS = Contact.hpp PhoneBook.hpp
 
 all: $(NAME)
 

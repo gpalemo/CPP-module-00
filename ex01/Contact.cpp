@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   contact.cpp                                        :+:      :+:    :+:   */
+/*   Contact.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: cmauley <cmauley@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -10,35 +10,40 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "contact.hpp"
+#include "Contact.hpp"
 #include <iostream>
 
+/** @brief Ask for a field again if the answer is empty. */
 bool Contact::readField(std::string &field, const std::string &prompt)
 {
-	std::cout << prompt;
+	std::cout << prompt << '\n';
 	if (!std::getline(std::cin, field))
 		return (false);
 	while (field.empty()) 
 	{
 		std::cout << "Error: field cannot be empty" << std::endl;
-		std::cout << prompt;
+		std::cout << prompt << '\n';
 		if (!std::getline(std::cin, field))
 			return (false);
 	}
 	return (true);
 }
 
+/**
+ * @brief Read the five fields of a contact.
+ * @return false if reading any field fails.
+ */
 bool Contact::setContact()
 {
-	if (!readField(first_name, "First name: "))
+	if (!readField(first_name, "First name:"))
 		return (false);
-	if (!readField(last_name, "Last name: "))
+	if (!readField(last_name, "Last name:"))
 		return (false);
-	if (!readField(nickname, "Nickname: "))
+	if (!readField(nickname, "Nickname:"))
 		return (false);
-	if (!readField(phone_number, "Phone number: "))
+	if (!readField(phone_number, "Phone number:"))
 		return (false);
-	if (!readField(darkest_secret, "Darkest secret: "))
+	if (!readField(darkest_secret, "Darkest secret:"))
 		return (false);
 	return (true);
 }

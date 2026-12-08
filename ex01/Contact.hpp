@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   contact.hpp                                        :+:      :+:    :+:   */
+/*   Contact.hpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: cmauley <cmauley@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -15,6 +15,12 @@
 
 #include <string>
 
+/**
+ * @brief Represents one entry in the phonebook.
+ * Each Contact object keeps its five fields private.
+ * The getters provide the first name, last name, and nickname for the list.
+ * displayContact() prints the full entry.
+ */
 class Contact
 {
 private:
